@@ -808,6 +808,14 @@
         {
             "source": "/developer-support/api/rpc-endpoints/stats",
             "destination": "/devs/apis/rpc/stats"
+        },
+        {
+            "source": "/devs/pro-api-info",
+            "destination": "/devs/blockscout-api"
+        },
+        {
+            "source": "/for-users/api/graphql",
+            "destination": "/devs/apis/graphql"
         }
     ],
     "footer": {
