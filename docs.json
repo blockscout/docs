@@ -800,6 +800,22 @@
         {
             "source": "/devs/apis/rpc/transactions",
             "destination": "/devs/apis/rpc/transaction"
+        },
+        {
+            "source": "/using-blockscout/swapscout/earn-merits-when-using-swapscout",
+            "destination": "/using-blockscout/merits/earn-merits-when-using-swap"
+        },
+        {
+            "source": "/developer-support/api/rpc-endpoints/stats",
+            "destination": "/devs/apis/rpc/stats"
+        },
+        {
+            "source": "/devs/pro-api-info",
+            "destination": "/devs/blockscout-api"
+        },
+        {
+            "source": "/for-users/api/graphql",
+            "destination": "/devs/apis/graphql"
         }
     ],
     "footer": {
