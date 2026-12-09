@@ -18,7 +18,7 @@ In forge, contracts can be verified at the time of deployment (e.g. using `forge
 #### Tips:
 
 1. Specify the `--verifier=blockscout` flag to use the Blockscout verification provider.
-2. Specify `--verifier-url="https://api.blockscout.com/v2/api?chain_id=<chain_id>"`, swapping `<chain_id>` for the chain you deployed to (e.g. `chain_id=1` for Ethereum mainnet, `chain_id=8453` for Base). See the full list of supported chains at [dev.blockscout.com](https://dev.blockscout.com/).
+2. Specify `--verifier-url="https://api.blockscout.com/v2/api?chain_id=<chain_id>"`, swapping `<chain_id>` for the chain you deployed to (e.g. `chain_id=1` for Ethereum mainnet, `chain_id=8453` for Base, which requires a paid plan). See the full list of supported chains at [dev.blockscout.com](https://dev.blockscout.com/).
 3. Pass your Blockscout API key with `--etherscan-api-key <your_blockscout_api_key>`. Forge uses this flag name for all Etherscan-compatible verifiers, including Blockscout.
 4. You can specify most configuration options (e.g., evm version, disabling optimizations) via the usual [Forge configuration](https://www.getfoundry.sh/config/compiler).
 

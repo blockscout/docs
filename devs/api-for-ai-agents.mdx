@@ -51,7 +51,7 @@ import requests
 
 API_KEY = "your_blockscout_pro_key"
 BASE = "https://api.blockscout.com/v2/api"
-CHAIN_ID = "1"  # Ethereum mainnet — swap for any supported chain, e.g. "8453" for Base
+CHAIN_ID = "1"  # Ethereum mainnet — swap for any supported chain, e.g. "8453" for Base (paid plans only)
 
 def get_address_activity(address, chain_id=CHAIN_ID):
     """Get recent transactions for an address — useful for agent monitoring."""

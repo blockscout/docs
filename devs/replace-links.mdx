@@ -84,7 +84,7 @@ Etherscan uses a subdomain link for api access. For example, for the Ethereum ex
   Unlike the old per-instance route, the Blockscout API requires a real key on every tier, including the free tier. Get one at [dev.blockscout.com](https://dev.blockscout.com/) before making requests.
 </Warning>
 
-Standard API routes on Etherscan work for your queries on Blockscout. We've structured our data calls to be consistent with Etherscan whenever possible. Swap `chain_id` to move between chains, for example `chain_id=8453` for Base or `chain_id=10` for Optimism. You can see supported calls in the [Blockscout API reference](/devs/pro-api-responses-and-routes).
+Standard API routes on Etherscan work for your queries on Blockscout. We've structured our data calls to be consistent with Etherscan whenever possible. Swap `chain_id` to move between chains, for example `chain_id=8453` for Base (paid plans only) or `chain_id=10` for Optimism. You can see supported calls in the [Blockscout API reference](/devs/pro-api-responses-and-routes).
 
 <Check>
   If you require more varied or richer datasets consider replacing your JSON RPC calls with the [REST API from Blockscout](/devs/apis/rest). This free API features additional metadata, stats data, human readable transactions and more.

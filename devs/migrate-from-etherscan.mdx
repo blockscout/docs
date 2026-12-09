@@ -16,14 +16,14 @@ icon: "person-running-fast"
 
 Etherscan has reduced free-tier API access for major chains including Base and Optimism. Developers building production applications need reliable, predictable API access.
 
-Blockscout API provides Etherscan-compatible endpoints across 100\+ EVM chains with higher rate limits and more generous usage allowances at every pricing tier. Free-tier access is available on all supported chains.
+Blockscout API provides Etherscan-compatible endpoints across 100\+ EVM chains with higher rate limits and more generous usage allowances at every pricing tier. Free-tier access is available on all supported chains except Base, which requires a paid plan.
 
 ## Side-by-Side Comparison
 
 | Feature | Blockscout API | Etherscan API |
 | --- | --- | --- |
 | Free tier RPS | 5 | 3 |
-| Free tier chains | All supported | Limited |
+| Free tier chains | All supported except Base | Limited |
 | \$49/mo RPS | 15 | 5 |
 | \$49/mo credits/calls | 100M credits | 100K calls |
 | \$199/mo RPS | 30 | 10 |
@@ -74,10 +74,12 @@ https://api.blockscout.com/1/api?module=account&action=balance&address=0x...&api
 | World Chain | `480` | Available |
 | Celo Mainnet | `42220` | Available |
 
+On Blockscout, Base Mainnet (`8453`) also requires a paid plan.
+
 ### Complete Supported Chains Comparison: Blockscout vs Etherscan
 
 <Accordion title="Chains listed by Chain ID">
-  **Legend:** ✅ Supported · ❌ Not supported · ⚠️ Paid tier only (Etherscan)
+  **Legend:** ✅ Supported · ❌ Not supported · ⚠️ Paid tier only
 
   **Bold** rows = exclusive to one explorer.
 
@@ -172,7 +174,7 @@ https://api.blockscout.com/1/api?module=account&action=balance&address=0x...&api
   | **ZetaChain Testnet** | 7001 | **✅** | ❌ |
   | **Numine Mainnet** | 8021 | **✅** | ❌ |
   | **Zenchain Mainnet** | 8408 | **✅** | ❌ |
-  | **Base Mainnet** | 8453 | ❌ | **⚠️ Paid only** |
+  | Base Mainnet | 8453 | ⚠️ Paid only | ⚠️ Paid only |
   | **IOTA EVM Mainnet** | 8822 | **✅** | ❌ |
   | **Plasma Mainnet** | 9745 | ❌ | **✅** |
   | **Plasma Testnet** | 9746 | ❌ | **✅** |
@@ -363,9 +365,9 @@ https://api.blockscout.com/1/api?module=account&action=balance&address=0x...&api
   | action=getToken | ✅ | ❌ | Get Token Information |
   | action=getTokenHolders | ✅ | ❌ | Get Token Holders |
   | action=bridgedtokenlist | ✅ | ❌ | Get Bridged Tokens |
-  | action=tokenholderlist | ❌ | ✅ (PRO) | Get Token Holders |
-  | action=tokenholdercount | ❌ | ✅ (PRO) | Number of ERC20 token holders |
-  | action=tokeninfo | ❌ | ✅ (PRO) | Token project info |
+  | action=tokenholderlist | ✅ | ✅ (PRO) | Get Token Holders |
+  | action=tokenholdercount | ✅ | ✅ (PRO) | Number of ERC20 token holders |
+  | action=tokeninfo | ✅ | ✅ (PRO) | Token project info |
 
   ### **6. Logs/Events Endpoints**
 
@@ -447,7 +449,7 @@ Blockscout supports the core Etherscan-compatible modules:
 - **`module=contract`** — ABI retrieval, source code, contract verification (plus: `listcontracts`, `getcontractcreation`, Vyper & Sourcify verification)
 - **`module=transaction`** — Transaction status, receipt status (plus: `gettxinfo`)
 - **`module=logs`** — Event logs by address, topics, and block range
-- **`module=token`** — Token info, holder lists
+- **`module=token`** — Token info, holder lists, holder counts (`tokeninfo`, `tokenholderlist`, `tokenholdercount`, plus `getToken`, `getTokenHolders`, `bridgedtokenlist`)
 - **`module=stats`** — Chain statistics, token supply, coin price
 - **`module=block`** — Block rewards, countdown, block number by time
 - **`module=gastracker`** — Gas oracle, gas estimates
@@ -512,7 +514,7 @@ async function query(chainId, module, action, params = {}) {
 // Query Ethereum (chain_id=1)
 const ethBalance = await query(1, "account", "balance", { address: "0x..." });
  
-// Query Base (chain_id=8453). Same function, different chain_id
+// Query Base (chain_id=8453). Same function, different chain_id (Base requires a paid plan)
 const baseBalance = await query(8453, "account", "balance", { address: "0x..." });
 ```
 
@@ -559,7 +561,7 @@ op_txns = query(10, "account", "txlist", address="0x...", sort="desc")
 const CHAINS = {
   ethereum: 1,
   optimism: 10,
-  base: 8453,
+  base: 8453,        // Paid plans only
   arbitrum: 42161,
   scroll: 534352,
   soneium: 1868,    // Blockscout exclusive
@@ -592,6 +594,6 @@ Blockscout also provides a modern REST API with capabilities not available throu
 
 ## Start Free, Scale When Ready
 
-No credit card. No chain restrictions. No surprise cutoffs.
+No credit card. No surprise cutoffs. Every chain except Base is available on the free tier.
 
 **→ [Get Your API Key](https://dev.blockscout.com)**
