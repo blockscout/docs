@@ -1,6 +1,6 @@
 ---
 title: "Client Setting Requirements"
-description: "Configure Blockscout for Geth, Erigon, Nethermind, Besu, Reth, RSKj, Lotus, and Anvil JSON-RPC clients with the right endpoints and flags."
+description: "Configure Blockscout for Geth, Erigon, Nethermind, Besu, Reth, xOne, RSKj, Lotus, and Anvil JSON-RPC clients with the right endpoints and flags."
 ---
 
 <Tip>
@@ -10,13 +10,14 @@ description: "Configure Blockscout for Geth, Erigon, Nethermind, Besu, Reth, RSK
 
 ## Supported JSON RPC Clients
 
-BlockScout currently supports [Geth](https://github.com/ethereum/go-ethereum), [Erigon](https://github.com/erigontech/erigon), [Nethermind](https://github.com/NethermindEth/nethermind), [Reth](https://github.com/paradigmxyz/reth), [Besu](https://github.com/hyperledger/besu), [RSKj](https://github.com/rsksmart/rskj), [Lotus](https://github.com/filecoin-project/lotus), and [Anvil](https://book.getfoundry.sh/anvil/) JSON RPC clients. To define the JSON RPC node variant, it's advised to define the `ETHEREUM_JSONRPC_VARIANT` environment variable\*. Correct values include:
+BlockScout currently supports [Geth](https://github.com/ethereum/go-ethereum), [Erigon](https://github.com/erigontech/erigon), [Nethermind](https://github.com/NethermindEth/nethermind), [Reth](https://github.com/paradigmxyz/reth), [xOne](https://github.com/xOneSH/xone-rs), [Besu](https://github.com/hyperledger/besu), [RSKj](https://github.com/rsksmart/rskj), [Lotus](https://github.com/filecoin-project/lotus), and [Anvil](https://book.getfoundry.sh/anvil/) JSON RPC clients. To define the JSON RPC node variant, it's advised to define the `ETHEREUM_JSONRPC_VARIANT` environment variable\*. Correct values include:
 
 | JSON RPC Client | Value          | Note                                                                                        |
 | --------------- | -------------- | ------------------------------------------------------------------------------------------- |
 | Geth            | \`geth\`       | Default. This value is applicable for both Geth and Reth JSON RPC clients                   |
 | Erigon          | \`erigon\`     | It is suggested to use `erigon` variant for Reth JSON RPC client.                           |
 | Nethermind      | \`nethermind\` | This value is applicable for Reth and deprecated OpenEthereum (aka Parity) JSON RPC clients |
+| xOne            | \`geth\`       | xOne (an XDC Network execution client) serves the Geth-style tracing methods, so it uses the default variant |
 | Besu            | \`besu\`       |                                                                                             |
 | RSKj            | \`rsk\`        |                                                                                             |
 | Lotus           | \`filecoin\`   |                                                                                             |
@@ -81,6 +82,16 @@ More information on Nethermind configuration [is available here](https://docs.ne
 ## Reth
 
 More information on Reth configuration [is available here](https://reth.rs/run/config.html).
+
+## xOne
+
+xOne ([xOneRS](https://github.com/xOneSH/xone-rs)) is an execution client for XDC Network. It uses the `geth` variant: it serves `debug_traceTransaction` and `debug_traceBlockByNumber` with `callTracer`, `txpool_content`, `eth_getBlockReceipts` and `eth_subscribe` for `newHeads`. More information on the RPC methods [is available here](https://github.com/xOneSH/xone-rs/blob/main/docs/rpc/README.md).
+
+```bash
+xone --apothem --http --http.addr 0.0.0.0 --http.api eth,net,web3,debug,txpool --http.vhosts "*" --ws --ws.addr 0.0.0.0 --ws.api eth,net,web3 --ws.origins "*"
+```
+
+*The `debug` namespace is off by default. Keep `INDEXER_INTERNAL_TRANSACTIONS_TRACER_TYPE` at `call_tracer`; the default xOne build has no JavaScript tracer. Tracing re-executes a block on its parent state, which xOne keeps for the last `--history.state` blocks (4096 by default). With the default RPC rate limits, a burst of trace requests gets `-32005 limit exceeded`, so raise `--rpc.bucket.burst` and `--rpc.bucket.rate`. Do not enable `--rpc.xdc-prefix`; Blockscout expects `0x` addresses.*
 
 ## RSKj
 
