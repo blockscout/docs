@@ -14,6 +14,10 @@ import CreditCosts from "/snippets/credit-costs.mdx";
 
 Every tier includes access to all 100+ Blockscout-supported chains with a single key, except [plan-restricted chains](#plan-restricted-chains-and-endpoints). Swap `chain_id` to move between chains.
 
+<Note>
+  Base (`8453`) is not included in the Free tier. Base API access requires a paid plan.
+</Note>
+
 | Tier | Rate limit | Credits | Price |
 | --- | --- | --- | --- |
 | Free | 5 RPS | 100K/day | \$0 |
@@ -102,7 +106,7 @@ If you're evaluating a move from Etherscan's API, the free and paid tiers both c
 
 |  | Blockscout | Etherscan |
 | --- | --- | --- |
-| Free | 5 RPS, 100K credits/day, all chains | 3 RPS, limited chains |
+| Free | 5 RPS, 100K credits/day, all chains except Base | 3 RPS, limited chains |
 | \$49/mo tier | 15 RPS, 100M credits/mo | 5 RPS, 100K calls/mo |
 | \$199/mo tier | 30 RPS, 500M credits/mo | 10 RPS, 200K calls/mo |
 
