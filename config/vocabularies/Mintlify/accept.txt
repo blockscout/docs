@@ -377,10 +377,6 @@ rollup
 Rollup
 rollups
 safelow
-scroll_batch_bundles
-scroll_batches
-scroll_bridge
-scrollable
 Sendgrid
 Sepolia
 Shibarium
