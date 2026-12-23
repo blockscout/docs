@@ -127,10 +127,6 @@ Note that this should always be enforced because as long as there is one DB tran
 | Explorer.Chain.Optimism.InteropMessage            | op_interop_messages                   | [asc: :nonce, asc: :init_chain_id]                                                                 |
 | Explorer.Chain.Address.TokenBalance               | address_token_balances                | [asc: :address_hash, asc: :token_contract_address_hash, asc: :block_number]                        |
 | Explorer.Chain.Address.CurrentTokenBalance        | address_current_token_balances        | [asc: :token_contract_address_hash, asc: :token_id, asc: :address_hash]                            |
-| Explorer.Chain.Scroll.Batch                       | scroll_batches                        | [asc: number]                                                                                      |
-| Explorer.Chain.Scroll.BatchBundle                 | scroll_batch_bundles                  | [asc: final_batch_number]                                                                          |
-| Explorer.Chain.Scroll.Bridge                      | scroll_bridge                         | [asc: :type, asc: message_hash]                                                                    |
-| Explorer.Chain.Scroll.L1FeeParam                  | scroll_l1_fee_params                  | [asc: :block_number, asc: tx_index, asc: name]                                                     |
 | Explorer.Chain.Shibarium.Bridge                   | shibarium_bridge                      | [asc: :operation_hash, asc: l1_transaction_hash, asc: l2_transaction_hash]                         |
 | Explorer.Chain.StakingPool                        | staking_pools                         | [asc: :staking_address_hash]                                                                       |
 | Explorer.Chain.StakingPoolsDelegator              | staking_pools_delegators              | [asc: :delegator_address_hash, asc: :pool_address_hash]                                            |
@@ -152,9 +148,4 @@ Note that this should always be enforced because as long as there is one DB tran
 | Explorer.Chain.Celo.Epoch                         | celo_epochs                           | [asc: :number]                                                                                     |
 | Explorer.Chain.Celo.EpochReward                   | celo_epoch_rewards                    | [asc: :epoch_number]                                                                               |
 | Explorer.Chain.Celo.ElectionReward                | celo_election_rewards                 | [asc: :epoch_number, asc: type, asc: :account_address_hash, asc: :associated_account_address_hash] |
-| Explorer.Chain.Zilliqa.QuorumCertificate          | zilliqa_quorum_certificates           | [asc: :block_hash]                                                                                 |
-| Explorer.Chain.Zilliqa.AggregateQuorumCertificate | zilliqa_aggregate_quorum_certificates | [asc: :block_hash]                                                                                 |
-| Explorer.Chain.Zilliqa.NestedQuorumCertificate    | zilliqa_nested_quorum_certificates    | [asc: :block_hash, asc: proposed_by_validator_index]                                               |
-| Explorer.Chain.Zilliqa.Zrc2.TokenAdapter          | zilliqa_zrc2_token_adapters           | [asc: :adapter_address_hash]                                                                       |
-| Explorer.Chain.Zilliqa.Zrc2.TokenTransfer         | zilliqa_zrc2_token_transfers          | [asc: :transaction_hash, asc: :block_hash, asc: :log_index]                                        |
 | Explorer.Chain.Filecoin.PendingAddressOperation   | filecoin_pending_address_operations   | [asc: :address_hash]                                                                               |
