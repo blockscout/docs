@@ -377,10 +377,6 @@ rollup
 Rollup
 rollups
 safelow
-scroll_batch_bundles
-scroll_batches
-scroll_bridge
-scrollable
 Sendgrid
 Sepolia
 Shibarium
@@ -417,9 +413,6 @@ webapp
 wobserver
 xDai
 Xname
-zilliqa_aggregate_quorum_certificates
-zilliqa_nested_quorum_certificates
-zilliqa_quorum_certificates
 zkevm_bridge
 zkevm_transaction_batches
 zkSync
