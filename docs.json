@@ -820,6 +820,18 @@
         {
             "source": "/setup-and-run-blockscout/microservices/blockscout-ens-bens-name-service-integration",
             "destination": "/setup/microservices/blockscout-ens-bens-name-service-integration"
+        },
+        {
+            "source": "/for-users/interacting-with-smart-contracts",
+            "destination": "/devs/verification/interacting-with-smart-contracts"
+        },
+        {
+            "source": "/for-developers/information-and-settings/node-tracing-json-rpc-requirements",
+            "destination": "/setup/requirements/node-tracing-json-rpc-requirements"
+        },
+        {
+            "source": "/resources/release-notes/v5-3-0-10-23-23",
+            "destination": "/resources/release-notes"
         }
     ],
     "footer": {

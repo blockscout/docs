@@ -1,6 +1,6 @@
 ---
 title: "L2 to L1 JSON-RPC method requests"
-description: "Reference of L1 JSON-RPC methods and polling patterns Blockscout fetchers use for Arbitrum, Optimism, Scroll, Shibarium, zkSync, and Polygon zkEVM."
+description: "Reference of L1 JSON-RPC methods and polling patterns Blockscout fetchers use for Arbitrum, Optimism, Shibarium, zkSync, and Polygon zkEVM."
 ---
 
 <Info>
@@ -12,7 +12,6 @@ Layer 2 (L2) chains interact with their Layer 1 (L1) counterparts in different w
 
 * [Arbitrum](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#arbitrum-rollups)
 * [Optimism](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#optimism-rollups)
-* [Scroll](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#scroll-l1-fetchers)
 * [Shibarium](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#shibarium-l1-fetchers)
 * [zkSync](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#zksync-rollups)
 * [Polygon zkEVM](/setup/requirements/l2-greater-than-l1-json-rpc-method-requests#polygon-zkevm-l1-fetchers)
@@ -172,22 +171,6 @@ Method calls are described for each of the zkEVM-based fetchers including Bridge
 * a batch call of `zkevm_getBatchByNumber` requests per `INDEXER_POLYGON_ZKEVM_BATCHES_CHUNK_SIZE` zkEVM batches
 
 ***
-
-## Scroll L1 fetchers
-
-Method calls are described for each of the Scroll-based fetchers including Batch and BridgeL1.
-
-#### Indexer.Fetcher.Scroll.Batch
-
-* `eth_getLogs` (driven by `INDEXER_SCROLL_L1_ETH_GET_LOGS_RANGE_SIZE` for catchup mode) - one request per block in realtime mode
-* `eth_getBlockByNumber` for each block within `eth_getLogs` response to get block timestamp (batch request is used with max 50 items per request)
-* `eth_getBlockByNumber` to get latest block (every block time in seconds, divided by 2)
-
-#### Indexer.Fetcher.Scroll.BridgeL1
-
-* `eth_getLogs` (driven by `INDEXER_SCROLL_L1_ETH_GET_LOGS_RANGE_SIZE` for catchup mode) - one request per block in realtime mode
-* `eth_getBlockByNumber` for each block within `eth_getLogs` response (taking into account `SentMessage` events only) to get block timestamp (batch request is used with max 50 items per request)
-* `eth_getBlockByNumber` to get latest block (every block time in seconds, divided by 2)
 
 ## Shibarium L1 fetchers
 

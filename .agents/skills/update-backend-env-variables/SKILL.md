@@ -37,6 +37,7 @@ If the PR number is missing or invalid, ask the user for it before proceeding. I
    - Check the repository, branch, and worktree state before committing. Do not include unrelated or pre-existing changes; if the relevant changes cannot be isolated safely, stop and ask the user.
    - Use a task-specific branch based on the repository's default branch. Commit only the relevant environment-variable documentation files and push the branch.
    - Create the PR with `gh pr create --repo blockscout/docs`. Do not ask for confirmation to create it.
-   - Build the title from the variable names (comma-separated): `Add new backend env variable(s) "NAME"` for additions, `Remove new backend env variable(s) "NAME"` for removals, or `Add/remove new backend env variable(s) "NAME1, NAME2"` when both apply. For changes to existing variable documentation only, use `Update backend env variable(s) "NAME"`.
+   - Build the title from the variable names (comma-separated): `Add new backend env variable(s) "NAME"` for additions, `Remove backend env variable(s) "NAME"` for removals, or `Add/remove backend env variable(s) "NAME1, NAME2"` when both apply. For changes to existing variable documentation only, use `Update backend env variable(s) "NAME"`.
+   - Keep the complete PR title at or below 100 characters. If the variable names make it longer, shorten the comma-separated name list and use `...`; preserve the action prefix and closing quote.
    - In the PR description, list each added, removed, or updated variable with its name and a concise description, and link to the corresponding `blockscout/blockscout` PR. Include the documentation changes made and their release/version where applicable.
 9. Report the documentation files updated and the created docs PR URL.
